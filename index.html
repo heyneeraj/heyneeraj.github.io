@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neeraj Rajeev — Security Researcher, Ethical Hacker & Penetration Tester. Portfolio, write-ups, and contact.">
+    <title>Neeraj Rajeev | Security Researcher</title>
+
+    <!-- Google Fonts: Modern Security Engineering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Subtle Tactical Grid & Ambient Spotlight -->
+    <div class="cyber-bg" aria-hidden="true">
+        <div class="cyber-grid"></div>
+        <div class="cyber-glow cyber-glow-1"></div>
+        <div class="cyber-glow cyber-glow-2"></div>
+    </div>
+
+    <main class="tree-wrapper">
+        <!-- Top Utility Bar -->
+        <header class="top-bar">
+            <div class="status-pill" id="statusPill">
+                <span class="status-dot"></span>
+                <span class="mono-tag" id="statusText">SEC_OPS // AVAILABLE</span>
+            </div>
+            <div class="top-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Switch accent profile" title="Switch Emerald / Red Team accent">
+                    <i class="fa-solid fa-sliders" id="themeIcon"></i>
+                </button>
+                <button class="icon-btn" id="shareBtn" aria-label="Share this page" title="Share profile">
+                    <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Profile Card -->
+        <section class="profile-section">
+            <div class="console-header">
+                <span class="console-path"><i class="fa-solid fa-terminal"></i> neeraj@sec-ops:~</span>
+                <span class="console-badge">VERIFIED</span>
+            </div>
+
+            <div class="profile-card-body">
+                <div class="avatar-ring">
+                    <div class="avatar-inner" id="avatarContainer">
+                        <span class="avatar-initials" id="avatarInitials">NR</span>
+                    </div>
+                </div>
+
+                <div class="name-row">
+                    <h1 class="profile-name" id="profileName">Neeraj Rajeev</h1>
+                    <span class="verified-badge" title="Verified Security Researcher">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </span>
+                </div>
+
+                <p class="profile-handle" id="profileHandle">@neerajrajeev · Kerala, India</p>
+                <p class="profile-bio" id="profileBio">
+                    Security Researcher · Ethical Hacker · Penetration Tester
+                </p>
+
+                <!-- Domain Focus Tags -->
+                <div class="tags-row" id="tagsRow" aria-label="Areas of expertise"></div>
+
+                <!-- Social Icon Row -->
+                <nav class="social-row" id="socialRow" aria-label="Social media links"></nav>
+            </div>
+        </section>
+
+        <!-- Featured Card -->
+        <section class="featured-section" id="featuredSection"></section>
+
+        <!-- Main Links Stack -->
+        <section class="links-section" id="linksList" aria-label="Links"></section>
+
+        <!-- Footer -->
+        <footer class="tree-footer">
+            <p>© <span id="currentYear"></span> <strong>Neeraj Rajeev</strong> · Offensive Security &amp; VAPT</p>
+        </footer>
+    </main>
+
+    <!-- Share Modal -->
+    <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="shareModalTitle">Share Profile</h2>
+                <button class="icon-btn modal-close" id="closeModalBtn" aria-label="Close share dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="modal-subtitle">Copy the direct link or share across your network.</p>
+
+            <div class="copy-box">
+                <input type="text" id="shareUrlInput" readonly aria-label="Profile URL">
+                <button class="copy-btn" id="copyUrlBtn">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+
+            <div class="share-platforms">
+                <a class="share-chip" id="shareWhatsapp" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a class="share-chip" id="shareX" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <span>Post on X</span>
+                </a>
+                <a class="share-chip" id="shareLinkedin" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toastMessage">Link copied to clipboard</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
