@@ -1,31 +1,33 @@
 :root {
-    --bg-primary: #070a0f;
-    --bg-secondary: #0d121b;
-    --surface: rgba(15, 21, 32, 0.78);
-    --surface-hover: rgba(22, 31, 46, 0.94);
-    --border: rgba(148, 163, 184, 0.14);
-    --border-hover: rgba(16, 185, 129, 0.55);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --accent: #10b981;
-    --accent-alt: #06b6d4;
-    --accent-soft: rgba(16, 185, 129, 0.12);
-    --accent-glow: rgba(16, 185, 129, 0.22);
+    --bg-primary: #f3f6f4;
+    --bg-secondary: #ffffff;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.94);
+    --border: rgba(12, 22, 19, 0.09);
+    --border-hover: rgba(11, 122, 91, 0.45);
+    --text-primary: #0c1613;
+    --text-secondary: #3a4642;
+    --accent: #0b7a5b;
+    --accent-alt: #4c7dff;
+    --accent-soft: rgba(11, 122, 91, 0.11);
+    --accent-glow: rgba(11, 122, 91, 0.22);
     --radius: 14px;
     --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="redteam"] {
-    --bg-primary: #0b0709;
-    --bg-secondary: #140d11;
-    --surface: rgba(22, 14, 18, 0.8);
-    --surface-hover: rgba(34, 20, 27, 0.94);
-    --border: rgba(148, 163, 184, 0.14);
-    --border-hover: rgba(244, 63, 94, 0.6);
-    --accent: #f43f5e;
+    --bg-primary: #f7f4f5;
+    --bg-secondary: #ffffff;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.94);
+    --border: rgba(12, 22, 19, 0.09);
+    --border-hover: rgba(225, 29, 72, 0.48);
+    --text-primary: #0c1613;
+    --text-secondary: #4a3b40;
+    --accent: #e11d48;
     --accent-alt: #fb923c;
-    --accent-soft: rgba(244, 63, 94, 0.12);
-    --accent-glow: rgba(244, 63, 94, 0.24);
+    --accent-soft: rgba(225, 29, 72, 0.10);
+    --accent-glow: rgba(225, 29, 72, 0.22);
 }
 
 * {
@@ -53,12 +55,20 @@ html, body {
     overflow: hidden;
 }
 
+.cyber-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+}
+
 .cyber-grid {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(12, 22, 19, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 22, 19, 0.045) 1px, transparent 1px);
     background-size: 40px 40px;
     mask-image: radial-gradient(ellipse at top center, black 30%, transparent 78%);
 }
@@ -67,7 +77,7 @@ html, body {
     position: absolute;
     border-radius: 50%;
     filter: blur(110px);
-    opacity: 0.22;
+    opacity: 0.26;
 }
 
 .cyber-glow-1 {
@@ -85,7 +95,7 @@ html, body {
     background: radial-gradient(circle, var(--accent-alt), transparent 70%);
     bottom: -140px;
     right: -60px;
-    opacity: 0.16;
+    opacity: 0.20;
 }
 
 /* Centered Column */
@@ -173,7 +183,7 @@ html, body {
     border-radius: 18px;
     backdrop-filter: blur(18px);
     overflow: hidden;
-    box-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 18px 45px -15px rgba(13, 51, 40, 0.16);
 }
 
 .console-header {
@@ -181,7 +191,7 @@ html, body {
     align-items: center;
     justify-content: space-between;
     padding: 9px 16px;
-    background: rgba(0, 0, 0, 0.28);
+    background: rgba(12, 22, 19, 0.04);
     border-bottom: 1px solid var(--border);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
@@ -202,11 +212,11 @@ html, body {
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(11, 122, 91, 0.25);
 }
 
 [data-theme="redteam"] .console-badge {
-    border-color: rgba(244, 63, 94, 0.28);
+    border-color: rgba(225, 29, 72, 0.28);
 }
 
 .profile-card-body {
@@ -301,7 +311,7 @@ html, body {
     font-weight: 500;
     padding: 5px 10px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(12, 22, 19, 0.03);
     border: 1px solid var(--border);
     color: var(--text-secondary);
 }
@@ -324,7 +334,7 @@ html, body {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(12, 22, 19, 0.03);
     border: 1px solid var(--border);
     color: var(--text-secondary);
     display: inline-flex;
@@ -350,7 +360,7 @@ html, body {
     gap: 14px;
     padding: 16px 18px;
     border-radius: var(--radius);
-    background: linear-gradient(135deg, var(--accent-soft), rgba(6, 182, 212, 0.06));
+    background: linear-gradient(135deg, var(--accent-soft), rgba(76, 125, 255, 0.08));
     border: 1px solid var(--border-hover);
     backdrop-filter: blur(16px);
     text-decoration: none;
@@ -376,7 +386,7 @@ html, body {
     height: 44px;
     border-radius: 11px;
     background: var(--accent);
-    color: #070a0f;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -481,7 +491,7 @@ html, body {
 
 .link-card:hover .link-icon {
     background: var(--accent);
-    color: #070a0f;
+    color: #ffffff;
     border-color: var(--accent);
 }
 
@@ -529,7 +539,7 @@ html, body {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(4, 6, 10, 0.78);
+    background: rgba(12, 22, 19, 0.45);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
@@ -548,7 +558,7 @@ html, body {
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 20px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 24px 60px rgba(13, 51, 40, 0.22);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -599,7 +609,7 @@ html, body {
     border-radius: 8px;
     border: none;
     background: var(--accent);
-    color: #070a0f;
+    color: #ffffff;
     font-weight: 600;
     font-size: 0.82rem;
     cursor: pointer;
@@ -658,7 +668,7 @@ html, body {
     gap: 8px;
     font-size: 0.82rem;
     font-weight: 500;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 30px rgba(13, 51, 40, 0.18);
     opacity: 0;
     pointer-events: none;
     z-index: 60;
