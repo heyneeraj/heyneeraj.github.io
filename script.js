@@ -7,8 +7,8 @@ const PROFILE_DATA = {
     initials: "NR",
     handle: "@neerajrajeev · Kerala, India",
     status: "SEC_OPS // AVAILABLE",
-    // Set avatarUrl to an image path (e.g. "avatar.png") or leave "" for NR monogram
-    avatarUrl: "avatar.png",
+    // Set avatarUrl to an image path (e.g. "avatar.jpg") or leave "" for NR monogram
+    avatarUrl: "",
     bioHtml: "Security Researcher · Ethical Hacker · Penetration Tester",
 
     tags: [
@@ -87,7 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProfile();
     initTheme();
     initShareModal();
-    initCyberNetwork();
     document.getElementById("currentYear").textContent = new Date().getFullYear();
 });
 
@@ -178,14 +177,14 @@ function initTheme() {
     const html = document.documentElement;
     const toggleBtn = document.getElementById("themeToggle");
 
-    const savedTheme = localStorage.getItem("neeraj_ui_theme") || "cyber";
+    const savedTheme = localStorage.getItem("neeraj_sec_theme") || "emerald";
     html.setAttribute("data-theme", savedTheme);
 
     toggleBtn.addEventListener("click", () => {
-        const nextTheme = html.getAttribute("data-theme") === "cyber" ? "redteam" : "cyber";
+        const nextTheme = html.getAttribute("data-theme") === "emerald" ? "redteam" : "emerald";
         html.setAttribute("data-theme", nextTheme);
-        localStorage.setItem("neeraj_ui_theme", nextTheme);
-        showToast(nextTheme === "redteam" ? "Accent: Red Team Crimson" : "Accent: Emerald Green");
+        localStorage.setItem("neeraj_sec_theme", nextTheme);
+        showToast(nextTheme === "redteam" ? "Accent: Red Team Crimson" : "Accent: Emerald Ops");
     });
 }
 
@@ -232,98 +231,6 @@ function initShareModal() {
             showToast("Link copied");
         }
     });
-}
-
-function initCyberNetwork() {
-    const canvas = document.getElementById("cyberCanvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    let nodes = [];
-    const maxDist = 145;
-    const mouse = { x: null, y: null, radius: 170 };
-
-    window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-
-    window.addEventListener("mouseleave", () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
-
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const count = Math.min(65, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
-        nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            r: Math.random() * 1.5 + 1.0
-        }));
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-
-    function draw() {
-        const isRed = document.documentElement.getAttribute("data-theme") === "redteam";
-        const rgb = isRed ? "225, 29, 72" : "11, 122, 91";
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < nodes.length; i++) {
-            const a = nodes[i];
-            a.x += a.vx;
-            a.y += a.vy;
-
-            if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
-            if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
-
-            // Connect nearby nodes
-            for (let j = i + 1; j < nodes.length; j++) {
-                const b = nodes[j];
-                const dist = Math.hypot(a.x - b.x, a.y - b.y);
-
-                if (dist < maxDist) {
-                    const alpha = (1 - dist / maxDist) * 0.28;
-                    ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(b.x, b.y);
-                    ctx.stroke();
-                }
-            }
-
-            // Interactive mouse connection
-            if (mouse.x !== null && mouse.y !== null) {
-                const mDist = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-                if (mDist < mouse.radius) {
-                    const alpha = (1 - mDist / mouse.radius) * 0.45;
-                    ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(a.x, a.y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                }
-            }
-
-            // Draw clean particle node
-            ctx.fillStyle = `rgba(${rgb}, 0.65)`;
-            ctx.beginPath();
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fill();
-        }
-
-        requestAnimationFrame(draw);
-    }
-
-    requestAnimationFrame(draw);
 }
 
 let toastTimer;
